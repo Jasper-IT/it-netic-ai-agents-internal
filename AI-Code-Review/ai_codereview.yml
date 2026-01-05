@@ -1,0 +1,26 @@
+trigger: none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+jobs:
+- job: AI_Code_Review
+  displayName: "AI Code Review"
+
+  steps:
+  - script: |
+      python3 -m pip install --upgrade pip
+      pip install openai
+    displayName: "Install OpenAI Python SDK"
+
+  - task: PythonScript@0
+    inputs:
+      scriptSource: 'filepath'
+      scriptPath: 'CodeReviewAgent.py'
+    displayName: "Run AI Agent"
+    env:
+      PAT: $(PAT)
+      AZURE_OPENAI_KEY: $(AZURE_OPENAI_KEY)
+      REPO_ID: $(Build.Repository.ID)
+      PR_ID: $(System.PullRequest.PullRequestId)
+
